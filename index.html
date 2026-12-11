@@ -1,8 +1,138 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aranza & Joel | Nuestro álbum</title><style>
-*{box-sizing:border-box}body{margin:0;background:#faf5e9;color:#553b30;font:16px Georgia,serif;text-align:center}header{height:24px;background-color:#a65338;background-image:repeating-conic-gradient(from 45deg,#f3dfbd 0 25%,transparent 0 50%);background-size:24px 24px;border-bottom:4px solid #b9784f}main{max-width:900px;margin:auto;padding:30px 18px}h1{font-size:clamp(44px,10vw,78px);font-weight:normal;margin:16px 0;color:#a65338}h2{font-weight:normal}p{line-height:1.6}.orn{font-size:38px;color:#a65338}.date{letter-spacing:3px;font-size:13px}.panel{background:#fffaf0;border:1px solid #d8b99d;padding:24px;border-radius:16px;margin:24px auto;max-width:600px}button,.btn{display:inline-block;background:#a65338;color:white;border:0;border-radius:8px;padding:14px 20px;font:inherit;cursor:pointer;text-decoration:none;margin:5px}button:disabled{opacity:.5}input{max-width:100%;margin:12px 0}#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.tile{background:white;padding:6px;border-radius:8px;overflow:hidden}.tile img,.tile video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px}.tile a{display:block;padding:8px;color:#a65338}#status{white-space:pre-wrap;overflow-wrap:anywhere}footer{padding:25px;border-top:1px solid #d8b99d}small{display:block;line-height:1.5} </style></head><body><header></header><main><div class="orn">❧ ◈ ❧</div><div class="date">NUESTRA BODA</div><h1>Aranza & Joel</h1><div class="date">26 · DICIEMBRE · 2026</div><h2>Una historia, muchas miradas</h2><p>Hay momentos que solo tú podrás capturar.<br>Comparte con nosotros los recuerdos de este día tan especial.</p><section class="panel"><h2>Comparte tus recuerdos</h2><input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm" multiple><small>Fotos y videos de hasta 20 MB por archivo.</small><button id="upload">Subir fotos y videos</button><p id="status" role="status" aria-live="polite"></p><small>Al compartir, aceptas que otros invitados con el enlace puedan ver y descargar tus archivos. Comparte únicamente contenido autorizado.</small></section><h2>Recuerdos de nuestra boda</h2><button id="refresh">Actualizar galería</button><p id="info" role="status"></p><div id="gallery"></div><button id="more" hidden>Ver más</button></main><footer>Gracias por ser parte de nuestra historia. ♡</footer><script type="module">
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const URL='TU_URL_SUPABASE', KEY='TU_CLAVE_PUBLICABLE';
-const $=id=>document.getElementById(id);const configured=URL.startsWith('https://');const db=configured?createClient(URL,KEY):null;const bucket=db?.storage.from('boda');let offset=0;const page=60;let busy=false;
-async function load(reset=true){if(!bucket){$('info').textContent='Vista previa: falta conectar el almacenamiento.';return}if(busy)return;busy=true;try{if(reset){offset=0;$('gallery').replaceChildren()}const {data,error}=await bucket.list('recuerdos',{limit:page,offset,sortBy:{column:'created_at',order:'desc'}});if(error)throw error;for(const f of data){if(!f.id)continue;const path='recuerdos/'+f.name;const url=bucket.getPublicUrl(path).data.publicUrl;const tile=document.createElement('div');tile.className='tile';const video=/\.(mp4|mov|webm)$/i.test(f.name);const media=document.createElement(video?'video':'img');media.src=url;if(video){media.controls=true;media.preload='none';media.playsInline=true}else{media.loading='lazy';media.alt='Recuerdo de la boda'}const a=document.createElement('a');a.href=bucket.getPublicUrl(path,{download:true}).data.publicUrl;a.textContent='Descargar';tile.append(media,a);$('gallery').append(tile)}offset+=data.length;$('more').hidden=data.length<page;$('info').textContent=offset?'':'Todavía no hay recuerdos compartidos.'}catch(e){$('info').textContent='No se pudo cargar la galería: '+e.message}finally{busy=false}}
-$('upload').onclick=async()=>{if(!bucket){$('status').textContent='Falta conectar el almacenamiento.';return}const files=[...$('files').files];if(!files.length){$('status').textContent='Selecciona tus archivos primero.';return}$('upload').disabled=true;let ok=0;const errors=[];for(const [i,f] of files.entries()){ $('status').textContent=`Subiendo ${i+1} de ${files.length}…`;try{const ext=f.name.split('.').pop().toLowerCase();if(!/^(jpg|jpeg|png|webp|heic|heif|mp4|mov|webm)$/.test(ext)||f.size>20*1024*1024)throw Error('Formato no admitido o supera 20 MB');const {error}=await bucket.upload('recuerdos/'+crypto.randomUUID()+'.'+ext,f,{upsert:false});if(error)throw error;ok++}catch(e){errors.push(f.name+': '+e.message)}}$('status').textContent=`${ok} archivo(s) compartido(s).\n`+errors.join('\n');$('upload').disabled=false;if(!errors.length)$('files').value='';await load()};$('refresh').onclick=()=>load();$('more').onclick=()=>load(false);load();
+*{box-sizing:border-box}body{margin:0;background:#faf5e9;color:#553b30;font:16px Georgia,serif;text-align:center}header{height:24px;background-color:#a65338;background-image:repeating-conic-gradient(from 45deg,#f3dfbd 0 25%,transparent 0 50%);background-size:24px 24px;border-bottom:4px solid #b9784f}main{max-width:900px;margin:auto;padding:30px 18px}h1{font-size:clamp(44px,10vw,78px);font-weight:normal;margin:16px 0;color:#a65338}h2{font-weight:normal}p{line-height:1.6}.orn{font-size:38px;color:#a65338}.date{letter-spacing:3px;font-size:13px}.panel{background:#fffaf0;border:1px solid #d8b99d;padding:24px;border-radius:16px;margin:24px auto;max-width:600px}button,.btn{display:inline-block;background:#a65338;color:white;border:0;border-radius:8px;padding:14px 20px;font:inherit;cursor:pointer;text-decoration:none;margin:5px}button:disabled{opacity:.5}input{max-width:100%;margin:12px 0}#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.tile{background:white;padding:6px;border-radius:8px;overflow:hidden}.tile img,.tile video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px}.tile a{display:block;padding:8px;color:#a65338}#status{white-space:pre-wrap;overflow-wrap:anywhere}footer{padding:25px;border-top:1px solid #d8b99d}small{display:block;line-height:1.5} #verification{display:flex;justify-content:center;min-height:0;max-width:100%;overflow:hidden}#sessionInfo{font-size:14px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #a65338;outline-offset:3px}</style></head><body><header></header><main><div class="orn">❧ ◈ ❧</div><div class="date">NUESTRA BODA</div><h1>Aranza & Joel</h1><div class="date">26 · DICIEMBRE · 2026</div><h2>Una historia, muchas miradas</h2><p>Hay momentos que solo tú podrás capturar.<br>Comparte con nosotros los recuerdos de este día tan especial.</p><section class="panel"><h2>Comparte tus recuerdos</h2><input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm" multiple><small>Fotos y videos de hasta 20 MB por archivo. Hasta 5 por envío y 25 por sesión de invitado. Las fotos compatibles se optimizan para ahorrar espacio.</small><div id="verification"></div><p id="sessionInfo" role="status" aria-live="polite">Preparando acceso seguro…</p><button id="retry" hidden>Reintentar acceso</button><button id="upload" disabled>Subir fotos y videos</button><p id="status" role="status" aria-live="polite"></p><small>Al compartir, aceptas que cualquier persona que tenga el enlace pueda acceder y descargar tus archivos. Comparte únicamente contenido autorizado.</small></section><h2>Recuerdos de nuestra boda</h2><button id="refresh" disabled>Actualizar galería</button><p id="info" role="status"></p><div id="gallery"></div><button id="more" hidden>Ver más</button></main><footer>Gracias por ser parte de nuestra historia. ♡</footer><script type="module">
+const URL='https://pctipjiqajtffmuejeap.supabase.co';
+const KEY='sb_publishable_rbNBhP6_KFHsYw2kULp55Q_H71gIoSf';
+const SITE_KEY='0x4AAAAAAGqTLJ7LxNeqLYw-';
+const BUCKET='recuerdos de nuestra boda';
+const $=id=>document.getElementById(id);
+let db,bucket,session=null,widget=null, signing=false, busy=false, uploading=false, offset=0;
+const page=24;
+const types={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif',mp4:'video/mp4',mov:'video/quicktime',webm:'video/webm'};
+function status(msg){$('sessionInfo').textContent=msg}
+function setReady(ready){$('upload').disabled=!ready||uploading;$('refresh').disabled=!ready}
+function problem(msg){session=null;setReady(false);status(msg);$('retry').hidden=false}
+function loadTurnstile(){
+  return new Promise((resolve,reject)=>{
+    if(window.turnstile)return resolve();
+    const old=document.querySelector('script[data-turnstile]');if(old)old.remove();
+    const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.dataset.turnstile='1';
+    let timer=setTimeout(()=>reject(Error('La verificación tardó demasiado.')),20000);
+    s.onload=()=>{clearTimeout(timer);if(window.turnstile)window.turnstile.ready(resolve);else reject(Error('No se cargó la verificación.'))};
+    s.onerror=()=>{clearTimeout(timer);reject(Error('No se pudo cargar la verificación.'))};document.head.append(s);
+  });
+}
+async function authenticate(token){
+  if(signing||session)return;signing=true;status('Verificando acceso…');
+  try{
+    const {data,error}=await db.auth.signInAnonymously({options:{captchaToken:token}});
+    if(error)throw error;
+    if(!data.session)throw Error('No se obtuvo una sesión.');
+    session=data.session;await ready();
+  }catch(e){problem('No se pudo acceder: '+e.message);}
+  finally{signing=false}
+}
+async function ready(){
+  if(widget!==null){window.turnstile?.remove(widget);widget=null}
+  $('retry').hidden=true;status('Acceso seguro listo. ¡Comparte tus recuerdos!');setReady(true);await load();
+}
+async function start(){
+  if(signing||uploading)return;
+  $('retry').hidden=true;setReady(false);status('Preparando acceso seguro…');
+  try{
+    if(!db){
+      const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+      db=createClient(URL,KEY);bucket=db.storage.from(BUCKET);
+    }
+    const {data,error}=await db.auth.getSession();if(error)throw error;
+    if(data.session){session=data.session;await ready();return;}
+    await loadTurnstile();
+    if(widget!==null)window.turnstile.remove(widget);
+    status('Completa la verificación si aparece.');
+    widget=window.turnstile.render('#verification',{sitekey:SITE_KEY,theme:'light',size:'flexible',
+      callback:authenticate,
+      'error-callback':()=>{if(!session)problem('No se pudo verificar el acceso. Intenta nuevamente.');},
+      'expired-callback':()=>{if(!session&&widget!==null&&!signing)window.turnstile.reset(widget);}
+    });
+  }catch(e){problem('No se pudo conectar: '+e.message);}
+}
+async function signed(path,download=false){
+  const {data,error}=await bucket.createSignedUrl(path,3600,download?{download:true}:{});
+  if(error)throw error;return data.signedUrl;
+}
+async function load(reset=true){
+  if(!session||busy)return;busy=true;$('refresh').disabled=true;$('more').disabled=true;
+  $('info').textContent='Cargando recuerdos…';
+  try{
+    const startAt=reset?0:offset;
+    const {data,error}=await db.rpc('wedding_gallery',{p_offset:startAt,p_limit:page});
+    if(error)throw error;
+    const paths=(data||[]).map(x=>x.path);
+    const fragment=document.createDocumentFragment();
+    if(paths.length){
+      const {data:urls,error:err}=await bucket.createSignedUrls(paths,3600);if(err)throw err;
+      for(const entry of urls||[]){
+        if(!entry.signedUrl||!entry.path)continue;
+        const path=entry.path, ext=path.split('.').pop().toLowerCase();
+        const tile=document.createElement('div');tile.className='tile';
+        const video=/^(mp4|mov|webm)$/.test(ext);
+        const media=document.createElement(video?'video':'img');media.src=entry.signedUrl;
+        if(video){media.controls=true;media.preload='none';media.playsInline=true;}
+        else{media.loading='lazy';media.alt='Recuerdo de la boda';}
+        media.onerror=()=>{const notice=document.createElement('small');notice.textContent='Vista previa no disponible. Puedes descargar el archivo.';media.replaceWith(notice);};
+        const a=document.createElement('a');a.href=entry.signedUrl;a.textContent='Descargar';a.target='_blank';a.rel='noopener';
+        a.onclick=async ev=>{ev.preventDefault();a.textContent='Preparando…';try{location.assign(await signed(path,true));}catch(e){$('info').textContent='No se pudo descargar: '+e.message;}finally{a.textContent='Descargar';}};
+        tile.append(media,a);fragment.append(tile);
+      }
+    }
+    if(reset)$('gallery').replaceChildren();$('gallery').append(fragment);
+    offset=startAt+paths.length;$('more').hidden=paths.length<page;$('info').textContent=offset?'':'Todavía no hay recuerdos compartidos.';
+  }catch(e){$('info').textContent='No se pudo cargar la galería: '+e.message;}
+  finally{busy=false;$('refresh').disabled=!session;$('more').disabled=false;}
+}
+async function optimize(file,ext){
+  if(!['jpg','jpeg','png','webp'].includes(ext))return {file,ext};
+  let bitmap;
+  try{
+    bitmap=await createImageBitmap(file);
+    let max=1600,blob;
+    for(let step=0;step<3;step++){
+      const scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));
+      const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+      const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+      blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.76));
+      if(blob&&blob.size<=350000)break;max=Math.round(max*0.75);
+    }
+    if(blob&&blob.size<file.size)return {file:blob,ext:'jpg'};
+  }catch(e){/* If conversion is unavailable, preserve original. */}
+  finally{bitmap?.close();}
+  return {file,ext};
+}
+$('upload').onclick=async()=>{
+  if(!session||uploading)return;
+  const files=[...$('files').files];
+  if(!files.length){$('status').textContent='Selecciona tus archivos primero.';return;}
+  if(files.length>5){$('status').textContent='Selecciona hasta 5 archivos por envío.';return;}
+  uploading=true;setReady(true);let ok=0;const errors=[];
+  try{
+    const {data,error}=await db.auth.getSession();if(error||!data.session)throw error||Error('La sesión caducó. Recarga la página.');
+    session=data.session;
+    for(const [i,original] of files.entries()){
+      $('status').textContent='Subiendo '+(i+1)+' de '+files.length+'…';
+      try{
+        const ext=original.name.split('.').pop().toLowerCase();
+        if(!types[ext]||!original.size)throw Error('Formato no admitido.');
+        const result=await optimize(original,ext);
+        if(result.file.size>20000000)throw Error('Supera el límite de 20 MB.');
+        const path=session.user.id+'/'+crypto.randomUUID()+'.'+result.ext;
+        const {error}=await bucket.upload(path,result.file,{upsert:false,contentType:types[result.ext],cacheControl:'3600'});if(error)throw error;
+        ok++;
+      }catch(e){errors.push(original.name+': '+e.message);}
+    }
+    $('status').textContent=ok+' archivo(s) compartido(s).'+(errors.length?'\n'+errors.join('\n')+'\nSelecciona nuevamente solo los archivos que fallaron.':'');
+    $('files').value='';await load();
+  }catch(e){$('status').textContent='No se pudo completar el envío: '+e.message;}
+  finally{uploading=false;setReady(Boolean(session));}
+};
+$('retry').onclick=start;$('refresh').onclick=()=>load();$('more').onclick=()=>load(false);
+start();
 </script></body></html>
