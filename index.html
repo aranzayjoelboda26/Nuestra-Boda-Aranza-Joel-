@@ -15,8 +15,8 @@ header,.tile-band{height:48px;background:var(--tile) repeat-x center/48px 48px;b
 header{border-top:0}
 main{max-width:980px;margin:auto;padding:0 24px 40px}
 .hero{padding:38px 5px 22px;position:relative}
-.monogram{display:inline-grid;place-items:center;height:64px;width:64px;border:1px solid #b98b6e;outline:1px solid #ccb59b;outline-offset:5px;transform:rotate(45deg);margin:8px 0 25px}
-.monogram span{transform:rotate(-45deg);font-size:24px;color:var(--terra);font-style:italic;white-space:nowrap}
+.monogram{display:block;width:148px;height:auto;margin:0 auto 14px;color:var(--terra)}
+.monogram svg{display:block;width:100%;height:auto}
 .eyebrow{margin:0;color:var(--terra);font:600 11px/1.5 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
 h1{font-size:clamp(48px,9vw,90px);font-weight:normal;line-height:1.06;letter-spacing:-2px;color:var(--terra);margin:12px 0 18px}
 h1 span{font-style:italic;font-size:.72em;color:#b17d59}
@@ -60,7 +60,7 @@ button:disabled{opacity:.55;cursor:default}
 footer{padding:26px 18px 32px;border-top:1px solid var(--line);font-style:italic;color:var(--terra)}
 footer .eyebrow{font-style:normal;margin-top:10px;letter-spacing:2px}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #a65338;outline-offset:3px}
-@media(max-width:550px){header,.tile-band{height:38px;background-size:38px}.hero{padding:28px 0 22px}.monogram{width:48px;height:48px;margin:8px 0 20px}.monogram span{font-size:19px}main{padding:0 14px 28px}h1{letter-spacing:-1.5px;font-size:clamp(38px,11vw,58px)}.date{font-size:11px;letter-spacing:2px}.intro{font-size:15px}.panel{padding:21px 14px 22px;margin-bottom:34px}.help{margin-bottom:13px}.camera{width:42px;height:42px}#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{padding:5px}.ornament{margin:17px auto 12px}}
+@media(max-width:550px){header,.tile-band{height:38px;background-size:38px}.hero{padding:28px 0 22px}.monogram{width:121px;margin:0 auto 12px}main{padding:0 14px 28px}h1{letter-spacing:-1.5px;font-size:clamp(38px,11vw,58px)}.date{font-size:11px;letter-spacing:2px}.intro{font-size:15px}.panel{padding:21px 14px 22px;margin-bottom:34px}.help{margin-bottom:13px}.camera{width:42px;height:42px}#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{padding:5px}.ornament{margin:17px auto 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -68,7 +68,37 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #a653
 <header aria-hidden="true"></header>
 <main>
 <section class="hero" aria-label="Nuestra boda">
-<div class="monogram" aria-hidden="true"><span>A·J</span></div>
+<div class="monogram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" role="img" aria-label="Monograma de Aranza y Joel: rombo con hojas">
+<g fill="none" stroke-linejoin="round">
+<path d="M120 22 208 110 120 198 32 110Z" stroke="#b98b6e" stroke-width="1.5"/>
+<path d="M120 32 198 110 120 188 42 110Z" stroke="#ccb59b" stroke-width="1.35"/>
+</g>
+<g><path d="M82 180 C46 166 21 140 24 111 C25 88 40 73 57 60" fill="none" stroke="#a65338" stroke-width="1.8" stroke-linecap="round"/>
+<g fill="#a65338">
+<path d="M52 161Q30 164 17 150Q41 143 52 161Z"/>
+<path d="M39 145Q18 142 9 122Q31 124 39 145Z"/>
+<path d="M26 121Q9 111 13 91Q27 99 26 121Z"/>
+<path d="M29 94Q14 78 24 62Q38 74 29 94Z"/>
+<path d="M41 76Q32 58 44 44Q52 61 41 76Z"/>
+<path d="M49 68Q51 50 73 45Q71 63 49 68Z"/>
+<path d="M43 151Q44 133 61 128Q60 146 43 151Z"/>
+<path d="M26 117Q28 98 42 91Q44 109 26 117Z"/>
+<path d="M62 170Q59 151 72 144Q80 160 62 170Z"/>
+</g></g>
+<g transform="rotate(180 120 110)"><path d="M82 180 C46 166 21 140 24 111 C25 88 40 73 57 60" fill="none" stroke="#a65338" stroke-width="1.8" stroke-linecap="round"/>
+<g fill="#a65338">
+<path d="M52 161Q30 164 17 150Q41 143 52 161Z"/>
+<path d="M39 145Q18 142 9 122Q31 124 39 145Z"/>
+<path d="M26 121Q9 111 13 91Q27 99 26 121Z"/>
+<path d="M29 94Q14 78 24 62Q38 74 29 94Z"/>
+<path d="M41 76Q32 58 44 44Q52 61 41 76Z"/>
+<path d="M49 68Q51 50 73 45Q71 63 49 68Z"/>
+<path d="M43 151Q44 133 61 128Q60 146 43 151Z"/>
+<path d="M26 117Q28 98 42 91Q44 109 26 117Z"/>
+<path d="M62 170Q59 151 72 144Q80 160 62 170Z"/>
+</g></g>
+<g fill="#994d35"><path d="M-34 0Q-38 0 -38.0 6.0Q-38 12 -34 12Q-8 12 25.5 35.0Q59 58 96 123L382 635Q384 639 391.5 637.5Q399 636 400 633L488 84Q492 57 498.5 41.0Q505 25 519.5 18.5Q534 12 563 12Q567 12 567.0 6.0Q567 0 563 0Q540 0 515.5 2.0Q491 4 462 4Q433 4 411.0 2.0Q389 0 365 0Q362 0 362.0 6.0Q362 12 365 12Q412 12 423.5 27.0Q435 42 429 84L353 557L378 586L129 132Q101 82 98.5 56.0Q96 30 113.0 21.0Q130 12 163 12Q167 12 167.0 6.0Q167 0 162 0Q142 0 113.5 2.0Q85 4 58 4Q29 4 10.5 2.0Q-8 0 -34 0ZM193 275 208 295H423L425 275Z" transform="translate(76.512 132.000) scale(0.073678 -0.073678)"/><circle cx="120" cy="112" r="2.3"/><path d="M-20 -193Q-22 -194 -25.0 -189.0Q-28 -184 -26 -182Q21 -154 47.0 -98.0Q73 -42 88 40L177 544Q185 587 173.5 600.0Q162 613 115 613Q113 613 113.0 619.0Q113 625 115 625Q135 625 161.0 623.5Q187 622 216 622Q249 622 274.5 623.5Q300 625 319 625Q322 625 322.0 619.0Q322 613 319 613Q288 613 272.0 607.0Q256 601 248.0 586.0Q240 571 235 542L151 67Q137 -11 116.5 -59.5Q96 -108 63.5 -138.5Q31 -169 -20 -193Z" transform="translate(136.521 120.903) scale(0.057446 -0.057446)"/></g>
+</svg></div>
 <p class="eyebrow">Nuestra boda</p>
 <h1>Aranza <span>&amp;</span> Joel</h1>
 <div class="date">26 · Diciembre · 2026</div>
