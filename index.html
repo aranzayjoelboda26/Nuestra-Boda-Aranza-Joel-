@@ -1,24 +1,49 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aranza & Joel | Nuestro álbum</title><style>
-*{box-sizing:border-box}body{margin:0;background:#faf5e9;color:#553b30;font:16px Georgia,serif;text-align:center}header{height:24px;background-color:#a65338;background-image:repeating-conic-gradient(from 45deg,#f3dfbd 0 25%,transparent 0 50%);background-size:24px 24px;border-bottom:4px solid #b9784f}main{max-width:900px;margin:auto;padding:30px 18px}h1{font-size:clamp(44px,10vw,78px);font-weight:normal;margin:16px 0;color:#a65338}h2{font-weight:normal}p{line-height:1.6}.orn{font-size:38px;color:#a65338}.date{letter-spacing:3px;font-size:13px}.panel{background:#fffaf0;border:1px solid #d8b99d;padding:24px;border-radius:16px;margin:24px auto;max-width:600px}button,.btn{display:inline-block;background:#a65338;color:white;border:0;border-radius:8px;padding:14px 20px;font:inherit;cursor:pointer;text-decoration:none;margin:5px}button:disabled{opacity:.5}input{max-width:100%;margin:12px 0}#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.tile{background:white;padding:6px;border-radius:8px;overflow:hidden}.tile img,.tile video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px}.tile a{display:block;padding:8px;color:#a65338}#status{white-space:pre-wrap;overflow-wrap:anywhere}footer{padding:25px;border-top:1px solid #d8b99d}small{display:block;line-height:1.5} #verification{display:flex;justify-content:center;min-height:0;max-width:100%;overflow:hidden}#sessionInfo{font-size:14px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #a65338;outline-offset:3px}</style></head><body><header></header><main><div class="orn">❧ ◈ ❧</div><div class="date">NUESTRA BODA</div><h1>Aranza & Joel</h1><div class="date">26 · DICIEMBRE · 2026</div><h2>Una historia, muchas miradas</h2><p>Hay momentos que solo tú podrás capturar.<br>Comparte con nosotros los recuerdos de este día tan especial.</p><section class="panel"><h2>Comparte tus recuerdos</h2><input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm" multiple><small>Fotos y videos de hasta 20 MB por archivo. Hasta 5 por envío y 25 por sesión de invitado. Las fotos compatibles se optimizan para ahorrar espacio.</small><div id="verification"></div><p id="sessionInfo" role="status" aria-live="polite">Preparando acceso seguro…</p><button id="retry" hidden>Reintentar acceso</button><button id="upload" disabled>Subir fotos y videos</button><p id="status" role="status" aria-live="polite"></p><small>Al compartir, aceptas que cualquier persona que tenga el enlace pueda acceder y descargar tus archivos. Comparte únicamente contenido autorizado.</small></section><h2>Recuerdos de nuestra boda</h2><button id="refresh" disabled>Actualizar galería</button><p id="info" role="status"></p><div id="gallery"></div><button id="more" hidden>Ver más</button></main><footer>Gracias por ser parte de nuestra historia. ♡</footer><script type="module">
+*{box-sizing:border-box}body{margin:0;background:#faf5e9;color:#553b30;font:16px Georgia,serif;text-align:center}header{height:24px;background-color:#a65338;background-image:repeating-conic-gradient(from 45deg,#f3dfbd 0 25%,transparent 0 50%);background-size:24px 24px;border-bottom:4px solid #b9784f}main{max-width:900px;margin:auto;padding:30px 18px}h1{font-size:clamp(44px,10vw,78px);font-weight:normal;margin:16px 0;color:#a65338}h2{font-weight:normal}p{line-height:1.6}.orn{font-size:38px;color:#a65338}.date{letter-spacing:3px;font-size:13px}.panel{background:#fffaf0;border:1px solid #d8b99d;padding:24px;border-radius:16px;margin:24px auto;max-width:600px}button,.btn{display:inline-block;background:#a65338;color:white;border:0;border-radius:8px;padding:14px 20px;font:inherit;cursor:pointer;text-decoration:none;margin:5px}button:disabled{opacity:.5}input{max-width:100%;margin:12px 0}#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.tile{background:white;padding:6px;border-radius:8px;overflow:hidden}.tile img,.tile video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px}.tile a{display:block;padding:8px;color:#a65338}#status{white-space:pre-wrap;overflow-wrap:anywhere}footer{padding:25px;border-top:1px solid #d8b99d}small{display:block;line-height:1.5} #verification{display:flex;justify-content:center;min-height:0;max-width:100%;overflow:hidden}#sessionInfo{font-size:14px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #a65338;outline-offset:3px}[hidden]{display:none!important}</style></head><body><header></header><main><div class="orn">❧ ◈ ❧</div><div class="date">NUESTRA BODA</div><h1>Aranza & Joel</h1><div class="date">26 · DICIEMBRE · 2026</div><h2>Una historia, muchas miradas</h2><p>Hay momentos que solo tú podrás capturar.<br>Comparte con nosotros los recuerdos de este día tan especial.</p><section class="panel"><h2>Comparte tus recuerdos</h2><input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm" multiple><small>Fotos y videos de hasta 20 MB por archivo. Hasta 5 por envío y 25 por sesión de invitado. Las fotos compatibles se optimizan para ahorrar espacio.</small><div id="verification"></div><p id="sessionInfo" role="status" aria-live="polite">Preparando acceso seguro…</p><button id="retry" hidden>Reintentar acceso</button><button id="upload" disabled>Subir fotos y videos</button><p id="status" role="status" aria-live="polite"></p><small>Al compartir, aceptas que cualquier persona que tenga el enlace pueda acceder y descargar tus archivos. Comparte únicamente contenido autorizado.</small></section><h2>Recuerdos de nuestra boda</h2><button id="refresh" disabled>Actualizar galería</button><p id="info" role="status"></p><div id="gallery"></div><button id="more" hidden>Ver más</button></main><footer>Gracias por ser parte de nuestra historia. ♡</footer><script type="module">
 const URL='https://pctipjiqajtffmuejeap.supabase.co';
 const KEY='sb_publishable_rbNBhP6_KFHsYw2kULp55Q_H71gIoSf';
 const SITE_KEY='0x4AAAAAAGqTLJ7LxNeqLYw-';
 const BUCKET='recuerdos de nuestra boda';
 const $=id=>document.getElementById(id);
-let db,bucket,session=null,widget=null, signing=false, busy=false, uploading=false, offset=0;
+let db,bucket,session=null,widget=null, signing=false, starting=false, busy=false, uploading=false, offset=0;
+let turnstileLoaded=false, turnstileSequence=0;
 const page=24;
 const types={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif',mp4:'video/mp4',mov:'video/quicktime',webm:'video/webm'};
 function status(msg){$('sessionInfo').textContent=msg}
 function setReady(ready){$('upload').disabled=!ready||uploading;$('refresh').disabled=!ready}
 function problem(msg){session=null;setReady(false);status(msg);$('retry').hidden=false}
 function loadTurnstile(){
+  if(turnstileLoaded && typeof window.turnstile?.render === 'function') return Promise.resolve();
   return new Promise((resolve,reject)=>{
-    if(window.turnstile)return resolve();
-    const old=document.querySelector('script[data-turnstile]');if(old)old.remove();
-    const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.dataset.turnstile='1';
-    let timer=setTimeout(()=>reject(Error('La verificación tardó demasiado.')),20000);
-    s.onload=()=>{clearTimeout(timer);if(window.turnstile)window.turnstile.ready(resolve);else reject(Error('No se cargó la verificación.'))};
-    s.onerror=()=>{clearTimeout(timer);reject(Error('No se pudo cargar la verificación.'))};document.head.append(s);
+    const old=document.querySelector('script[data-turnstile]');
+    if(old)old.remove();
+    // El callback de carga explícita de Cloudflare evita llamar ready()
+    // con un script asíncrono.
+    const callback='onWeddingTurnstileLoaded'+(++turnstileSequence);
+    const script=document.createElement('script');
+    let finished=false;
+    const fail=message=>{
+      if(finished)return;
+      finished=true;clearTimeout(timer);
+      script.remove();
+      delete window[callback];
+      reject(Error(message));
+    };
+    const timer=setTimeout(()=>fail('La verificación tardó demasiado. Intenta nuevamente.'),25000);
+    window[callback]=()=>{
+      if(finished)return;
+      if(typeof window.turnstile?.render!=='function'){
+        fail('La verificación no está disponible.');return;
+      }
+      finished=true;clearTimeout(timer);
+      turnstileLoaded=true;
+      delete window[callback];
+      resolve();
+    };
+    script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload='+callback;
+    script.async=true;script.defer=true;script.dataset.turnstile='1';
+    script.onerror=()=>fail('No se pudo cargar la verificación de Cloudflare.');
+    document.head.append(script);
   });
 }
 async function authenticate(token){
@@ -36,7 +61,8 @@ async function ready(){
   $('retry').hidden=true;status('Acceso seguro listo. ¡Comparte tus recuerdos!');setReady(true);await load();
 }
 async function start(){
-  if(signing||uploading)return;
+  if(starting||signing||uploading)return;
+  starting=true;
   $('retry').hidden=true;setReady(false);status('Preparando acceso seguro…');
   try{
     if(!db){
@@ -46,14 +72,15 @@ async function start(){
     const {data,error}=await db.auth.getSession();if(error)throw error;
     if(data.session){session=data.session;await ready();return;}
     await loadTurnstile();
-    if(widget!==null)window.turnstile.remove(widget);
+    if(widget!==null){window.turnstile.remove(widget);widget=null;}
     status('Completa la verificación si aparece.');
     widget=window.turnstile.render('#verification',{sitekey:SITE_KEY,theme:'light',size:'flexible',
       callback:authenticate,
-      'error-callback':()=>{if(!session)problem('No se pudo verificar el acceso. Intenta nuevamente.');},
+      'error-callback':code=>{if(!session&&!signing)problem('No se pudo verificar el acceso'+(code?' (Cloudflare '+String(code)+')':'')+'. Intenta nuevamente.');},
       'expired-callback':()=>{if(!session&&widget!==null&&!signing)window.turnstile.reset(widget);}
     });
   }catch(e){problem('No se pudo conectar: '+e.message);}
+  finally{starting=false;}
 }
 async function signed(path,download=false){
   const {data,error}=await bucket.createSignedUrl(path,3600,download?{download:true}:{});
